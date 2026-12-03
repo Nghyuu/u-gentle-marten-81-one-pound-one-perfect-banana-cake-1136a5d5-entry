@@ -1,29 +1,28 @@
 import { mkdirSync, writeFileSync, chmodSync } from "node:fs";
 import { join } from "node:path";
 
-// Brown-butter banana loaf: one pound each of flour, butter, sugar,
-// eggs and very ripe bananas, written out as plain UTF-8 text.
 const outDir = process.env.MAKEFUN_OUTPUT_DIR;
 if (!outDir) {
   throw new Error("MAKEFUN_OUTPUT_DIR is not set");
 }
 
-const parts = [
-  "Brown-Butter Banana Loaf",
-  "One pound each: 454 g flour, 454 g butter, 454 g sugar, 454 g eggs, 454 g very ripe bananas. 2 tsp baking powder, 1 tsp bicarb, salt, vanilla.",
-  "Brown butter to nutty-amber, 5 min; cool 10 min. Caramelise a sliced banana in butter and sugar, 3 min. Mash the rest.",
-  "Whisk dry ingredients. Beat butter, sugar 3 min, add eggs one by one, then vanilla, banana. Fold flour in until just combined. Spoon into a lined 900 g loaf tin, top with slices. Bake at 170°C, 55-65 min; a skewer shows moist crumbs. Rest 15 min in the tin, then cool.",
-  "Variations: (1) Salted-caramel pecan — top with 60 g pecans, salted caramel. (2) Coconut-lime — fold in 50 g coconut and lime zest, swap vanilla for lime juice.",
-  "Tips: (1) Weigh the bananas: too many makes it soggy, too few dries it. (2) Tap the tin twice to pop air pockets; bake mid-oven for an even rise. (3) Roast bananas in their skins 15 min until they collapse — heat concentrates their sugars so the flavour comes through.",
-];
+const recipe = `Spiced Honey Banana Cake
 
-const recipe = parts.join("\n\n");
+One pound of everything, one perfect cake. Weigh 1 lb (454 g) each of self-raising flour, softened butter, caster sugar, beaten eggs and very ripe bananas, mashed. Add 2 tsp cinnamon, 1/2 tsp nutmeg and 1 tsp vanilla.
+
+Heat the oven to 180°C (160°C fan). Grease and line a 23 cm round tin. Beat the butter and sugar for 3 minutes until pale, then add the eggs. Stir in the bananas, then sift in the flour and spices and fold until combined.
+
+Bake for 55-60 minutes, until a skewer comes out clean. Cool in the tin for 10 minutes, then turn out and brush with 2 tbsp warmed honey for a sticky glaze.
+
+VARIATIONS: 1) Fold in 100 g toasted walnuts and dark chocolate chips. 2) Scatter brown-sugar cinnamon crumble on top before baking.
+
+TIPS: Moist crumb - use bananas that are nearly black. Even rise - beat the butter and sugar, then fold the flour in gently. Banana flavour - mash the bananas with a squeeze of lemon, and rest the batter 10 minutes.`;
 
 mkdirSync(outDir, { recursive: true });
-const outPath = join(outDir, "entry.txt");
-writeFileSync(outPath, recipe, "utf8");
+const target = join(outDir, "entry.txt");
+writeFileSync(target, recipe, "utf8");
 try {
-  chmodSync(outPath, 0o644);
+  chmodSync(target, 0o644);
 } catch {
-  // File permissions are best effort; the text itself is what matters.
+  // file is already written; a chmod failure must not lose the output
 }

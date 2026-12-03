@@ -1,0 +1,1 @@
+{"description":"One Pound, One Perfect Banana Cake — Spiced Honey Banana Cake recipe generator","engines":{"node":">=22"},"name":"spiced-honey-banana-cake","private":true,"scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
